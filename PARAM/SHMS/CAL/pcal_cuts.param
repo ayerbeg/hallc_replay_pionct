@@ -27,7 +27,6 @@ pcal_neg_AdcTimeWindowMin= -75.7892, -70.7892, -72.7892, -71.7892, -69.7892, -71
 
 pcal_pos_AdcTimeWindowMax= 70.6429, 62.6429, 57.6429, 56.6429, 59.6429, 63.6429, 63.6429, 60.6429, 56.6429, 60.6429, 65.6429, 60.6429, 76.6429, 76.6429,
 pcal_neg_AdcTimeWindowMax= 53.6429, 58.6429, 56.6429, 57.6429, 59.6429, 57.6429, 60.6429, 65.6429, 56.6429, 61.6429, 61.6429, 56.6429, 62.6429, 79.6429,
-~                                                                                                                                                          
 
 
 ; Threshold on selecting good adc is dynamic pedestal+pcal_AdcNegThreshold

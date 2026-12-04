@@ -9,10 +9,10 @@ set -uo pipefail
 RUN=${1:?usage: replay_job.sh RUN NEVENTS OUTDIR [RAWDIR]}; NEV=${2:?}; OUT=${3:?}
 REPLAY=$(cd "$(dirname "$0")/.." && pwd)
 RAW=${4:-$REPLAY/raw}
-[ -f "$REPLAY/farm/env.sh" ] && source "$REPLAY/farm/env.sh"
+source "$REPLAY/farm/env.sh" || { echo "ERROR: farm/env.sh failed"; exit 2; }
 echo "run $RUN, $NEV events, $(hostname), $(date)"
 echo "replay $REPLAY @ $(git -C "$REPLAY" rev-parse --short HEAD 2>/dev/null) ($(git -C "$REPLAY" branch --show-current 2>/dev/null))"
-command -v hcana || { echo "ERROR: hcana not found (edit farm/env.sh)"; exit 2; }
+pionct_env_check || exit 2
 
 W=$(mktemp -d "${SLURM_TMPDIR:-${TMPDIR:-/tmp}}/pionct_${RUN}_XXXX") || exit 1
 trap 'rm -rf "$W"' EXIT

@@ -1,0 +1,5 @@
+# run   comment            (one run per line; '#' lines are ignored)
+29006   Q2=5.0 LH2   (compare with the expert replay)
+29023   Q2=5.0 C 3%
+29045   Q2=6.5 LD2
+29094   Q2=7.5 Cu

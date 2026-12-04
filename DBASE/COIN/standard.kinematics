@@ -35859,7 +35859,7 @@ gtargmass_amu = 1.007825032
 htheta_lab = -16.96
 hpcentral = 5.371
 ptheta_lab = 15.73
-ppcentral = 5.1117825032
+ppcentral = 5.111
 hpartmass = 0.000511
 ppartmass = 0.139
 
@@ -35869,7 +35869,7 @@ gtargmass_amu = 26.98
 htheta_lab = -16.96
 hpcentral = 5.371
 ptheta_lab = 15.73
-ppcentral = 5.1117825032
+ppcentral = 5.111
 hpartmass = 0.000511
 ppartmass = 0.139
 
@@ -35879,7 +35879,7 @@ gtargmass_amu =  2.014101778
 htheta_lab = -16.96
 hpcentral = 5.371
 ptheta_lab = 15.73
-ppcentral = 5.1117825032
+ppcentral = 5.111
 hpartmass = 0.000511
 ppartmass = 0.139
 
@@ -35889,12 +35889,12 @@ gtargmass_amu = 63.546
 htheta_lab = -16.96
 hpcentral = 5.371
 ptheta_lab = 15.73
-ppcentral = 5.1117825032
+ppcentral = 5.111
 hpartmass = 0.000511
 ppartmass = 0.139
 
 29017 - 29017
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 63.546
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35904,7 +35904,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29018 - 29018
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 0.000000000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35914,7 +35914,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29019 - 29021
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35924,7 +35924,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29022 - 29022
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35934,7 +35934,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29023 - 29023
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35944,7 +35944,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29024 - 29024
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35954,7 +35954,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29025 - 29025
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35964,7 +35964,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29026 - 29026
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35974,7 +35974,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29027 - 29027
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35984,7 +35984,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29028 - 29028
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -35994,7 +35994,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29029 - 29029
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -36004,7 +36004,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29030 - 29030
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.960
 hpcentral = 5.371
@@ -36014,7 +36014,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29031 - 29031
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 12.010700000
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36024,7 +36024,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29032 - 29032
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36034,7 +36034,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29033 - 29033
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36044,7 +36044,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29034 - 29034
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36054,7 +36054,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29035 - 29035
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36064,7 +36064,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29036 - 29036
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36074,7 +36074,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29037 - 29037
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36084,7 +36084,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29038 - 29038
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 1.007825032
 htheta_lab = -16.950
 hpcentral = 5.371
@@ -36124,7 +36124,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29042 - 29042
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 26.981539000
 htheta_lab = -23.150
 hpcentral = 3.772
@@ -36194,7 +36194,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29049 - 29049
-gpbeam = 10.6000
+gpbeam = 10.678
 gtargmass_amu = 63.546000000
 htheta_lab = -23.150
 hpcentral = 3.772

@@ -1,0 +1,3 @@
+# Environment for the farm jobs (sourced by farm/replay_job.sh). Put here what makes `hcana` available on the farm nodes.
+# TODO (C. Ayerbe): hcana build to use on the farm (same version as cdaq: hcana 1.5.2 / Podd 1.7.19)
+# e.g.  source /path/to/hcana/setup.sh    or    module use ... ; module load ...

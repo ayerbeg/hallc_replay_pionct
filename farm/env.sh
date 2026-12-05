@@ -4,9 +4,16 @@
 # Fallback (with a warning): the Hall A/C module hcana/1.1 (Podd 1.7.12; older than cdaq).
 # A ROOT preloaded in the login environment is unloaded first: hcana must run with the ROOT it was built against.
 HCANA_PREFIX=${HCANA_PREFIX:-/w/hallc-scshelf2102/etc/e1206107/gayoso/hcana-1.5.2/install}
-# Off the farm (e.g. a desktop with its own hcana in PATH): export PIONCT_NO_MODULES=1 to skip all module handling.
+# Off the farm (desktop): export PIONCT_NO_MODULES=1 to skip all module handling; ROOT is taken from PATH as it is.
+#   With HCANA_PREFIX pointing to a local install (e.g. ~/Builds/hcana-1.5-pionct/install) that hcana is put first in PATH.
 if [ -n "${PIONCT_NO_MODULES:-}" ]; then
-    echo "env.sh: PIONCT_NO_MODULES set: using hcana/ROOT from PATH as they are"
+    if [ -x "$HCANA_PREFIX/bin/hcana" ]; then
+        export PATH=$HCANA_PREFIX/bin:$PATH
+        export LD_LIBRARY_PATH=$HCANA_PREFIX/lib64:$HCANA_PREFIX/lib:${LD_LIBRARY_PATH:-}
+        echo "env.sh: PIONCT_NO_MODULES set: hcana from $HCANA_PREFIX, ROOT from PATH"
+    else
+        echo "env.sh: PIONCT_NO_MODULES set: using hcana/ROOT from PATH as they are"
+    fi
 elif ! type module > /dev/null 2>&1; then          # batch shells may not define `module`
     for f in /etc/profile.d/z00_lmod.sh /etc/profile.d/lmod.sh /etc/profile.d/modules.sh /usr/share/lmod/lmod/init/bash; do
         [ -f "$f" ] && source "$f" && break

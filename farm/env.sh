@@ -4,12 +4,15 @@
 # Fallback (with a warning): the Hall A/C module hcana/1.1 (Podd 1.7.12; older than cdaq).
 # A ROOT preloaded in the login environment is unloaded first: hcana must run with the ROOT it was built against.
 HCANA_PREFIX=${HCANA_PREFIX:-/w/hallc-scshelf2102/etc/e1206107/gayoso/hcana-1.5.2/install}
-if ! type module > /dev/null 2>&1; then          # batch shells may not define `module`
+# Off the farm (e.g. a desktop with its own hcana in PATH): export PIONCT_NO_MODULES=1 to skip all module handling.
+if [ -n "${PIONCT_NO_MODULES:-}" ]; then
+    echo "env.sh: PIONCT_NO_MODULES set: using hcana/ROOT from PATH as they are"
+elif ! type module > /dev/null 2>&1; then          # batch shells may not define `module`
     for f in /etc/profile.d/z00_lmod.sh /etc/profile.d/lmod.sh /etc/profile.d/modules.sh /usr/share/lmod/lmod/init/bash; do
         [ -f "$f" ] && source "$f" && break
     done
 fi
-if type module > /dev/null 2>&1; then
+if [ -z "${PIONCT_NO_MODULES:-}" ] && type module > /dev/null 2>&1; then
     module unload root hcana analyzer > /dev/null 2>&1
     module use /group/halla/modulefiles
     if [ -x "$HCANA_PREFIX/bin/hcana" ]; then
@@ -21,7 +24,7 @@ if type module > /dev/null 2>&1; then
         echo "env.sh: WARNING: no personal hcana in $HCANA_PREFIX; using module ${HCANA_MODULE:-hcana} (hcana 1.1, older than cdaq)"
         module load "${HCANA_MODULE:-hcana}" || { echo "env.sh: ERROR: module load ${HCANA_MODULE:-hcana} failed"; return 1; }
     fi
-else
+elif [ -z "${PIONCT_NO_MODULES:-}" ]; then
     echo "env.sh: WARNING: no 'module' command; using hcana/ROOT from PATH as they are"
 fi
 

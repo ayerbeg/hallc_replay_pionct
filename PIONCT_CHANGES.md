@@ -1,32 +1,42 @@
-# Changes in branch `pionct2026` with respect to the online replay
+# Files that differ from the online replay
 
-Base: JeffersonLab/hallc_replay_pionct (`main`), plus the uncommitted and untracked changes of the cdaq working copy
-(imported 2026-12-04). All changes below by C. Ayerbe (with Claude, Anthropic AI agent). Calibration reports available on request.
+Files of branch `pionct2026` that differ from the online replay on cdaq (as of 2026-12-04) in a way that matters for
+the analysis. Comment lines, parameter-file headers, documentation and `farm/` scripts are not listed.
+C. Ayerbe, with Claude (Anthropic AI agent), 2026-12-10.
 
-| Date | What | Files |
-|---|---|---|
-| 2026-12-04 | cdaq working copy imported as is: online DC, hodoscope and reference-time calibrations from run 29011 | many |
-| 2026-12-04 | Beam energy set to 10.678 GeV for runs 29017–29038, 29042, 29049 (still 10.6/10.7); SHMS central momentum typo 5.1117825032 → 5.111 (runs 29003–29016) | `DBASE/COIN/standard.kinematics` |
-| 2026-12-04 | Two syntax errors in cdaq calibration files fixed | `PARAM/HMS/HODO/hhodo_TWcalib_{29011,pionct}.param`, `PARAM/SHMS/CAL/pcal_cuts.param` |
-| 2026-12-04 | Runs ≥ 29003 use `general_pionct2026.param` | `DBASE/COIN/standard.database` |
-| 2026-12-04/05 | Farm scripts: Slurm replay, hcana 1.5 build, environment | `farm/` |
-| 2026-12-09 | HMS hodoscope timing recalibrated on run 29006, fADC time walk (`htofusinginvadc` 1 → 0); replaces the online run-29011 parameters | `PARAM/HMS/HODO/PIONCT2026/hhodo_{TW,Vp}calib_pionct.param`, `hhodo_cuts.param`, `general_pionct2026.param` |
-| 2026-12-09 | Typo `hodo_PosAdcTimeWindowMin` → `hhodo_PosAdcTimeWindowMin` (the HMS + PMT window minimum was not read and stayed at −1000) | `PARAM/HMS/HODO/hhodo_cuts.param` |
-| 2026-12-10 | SHMS hodoscope timing recalibrated on run 29006 with pions (`ptofusinginvadc` 1 → 0); replaces the online run-29011 parameters | `PARAM/SHMS/HODO/PIONCT2026/phodo_{TW,Vp}calib_pionct.param`, `phodo_cuts.param`, `general_pionct2026.param` |
-| 2026-12-10 | HMS calorimeter gains, one set per HMS setting (LH2+LD2 combined): runs 29003–29038 (5.371 GeV/c), 29039–29065 (3.772), 29066–29099 (2.707); replace the R-SIDIS gains | `PARAM/HMS/CAL/PIONCT2026/hcal_calib_*_pionct.param`, `standard.database` |
+## Existing files that were changed
 
-## Validation (summary)
+| File | Change |
+|---|---|
+| `DBASE/COIN/standard.database` | Added `29003-99999: g_ctp_parm_filename = "DBASE/COIN/general_pionct2026.param"`. In the cdaq copy this file existed but was not selected: runs ≥ 29003 got the R-SIDIS `general_rsidis_phaseII.param`. |
+| | Added HMS calorimeter gains by run range (`g_ctp_hcal_calib_filename`): 29003–29038 → `PARAM/HMS/CAL/PIONCT2026/hcal_calib_5p371gev_pionct.param`; 29039–29065 → `..._3p772gev_pionct.param`; 29066–29099 → `..._2p707gev_pionct.param`. Before: R-SIDIS `hcal_calib_5p343gev_5pass.param`. |
+| `DBASE/COIN/standard.kinematics` | `gpbeam = 10.6000` → `10.678` in the 22 blocks of runs 29017–29038, 29042, 29049. `ppcentral = 5.1117825032` → `5.111` in the 4 blocks of runs 29003–29016. |
+| `DBASE/COIN/general_pionct2026.param` | The four hodoscope includes point to `PARAM/{HMS,SHMS}/HODO/PIONCT2026/{h,p}hodo_{TW,Vp}calib_pionct.param` instead of the online run-29011 `PARAM/{HMS,SHMS}/HODO/{h,p}hodo_{TW,Vp}calib_pionct.param`. |
+| `PARAM/HMS/HODO/hhodo_cuts.param` | `htofusinginvadc=1` → `0`. Typo `hodo_PosAdcTimeWindowMin` → `hhodo_PosAdcTimeWindowMin` (with the wrong name it was not read; the + PMT window minimum stayed at −1000 ns). |
+| `PARAM/SHMS/HODO/phodo_cuts.param` | `ptofusinginvadc=1` → `0`. Stray line `~` removed. |
+| `PARAM/HMS/HODO/hhodo_TWcalib_29011.param`, `PARAM/HMS/HODO/hhodo_TWcalib_pionct.param` | Syntax error `hTDC_threshold=120.000000.` → `120.` (no longer included, kept). |
+| `PARAM/SHMS/CAL/pcal_cuts.param` | Stray line `~` removed. |
 
-* HMS hodoscope, 11 independent runs (all 3 HMS settings; LH2, LD2, C, Cu): β peak 1.001–1.003, width 0.025, β = 0 in < 0.07 % of events.
-* SHMS hodoscope, 12 runs: β peak 0.985–0.995, width 0.045, β = 0 in 2–7 % (online flag 1 parameters: 29–39 %).
-  Plane 2y is late by 0.05–0.11 ns (β low by up to 1.2 %); not corrected.
-* HMS calorimeter: electron E/p peak 1.001–1.002 on events not used in the fit. With this branch, LH2 runs 29006, 29040,
-  29073 give 1.002, 1.004, 1.007 (LH2 runs sit 0.2–0.7 % above LD2 with fixed gains).
+## New files
 
-## Not changed
+| File | Content |
+|---|---|
+| `PARAM/HMS/HODO/PIONCT2026/hhodo_TWcalib_pionct.param` | HMS hodoscope time walk (flag 0), run 29006 |
+| `PARAM/HMS/HODO/PIONCT2026/hhodo_Vpcalib_pionct.param` | HMS hodoscope speeds, cable offsets, resolutions, plane offsets (flag 0), run 29006 |
+| `PARAM/SHMS/HODO/PIONCT2026/phodo_TWcalib_pionct.param` | SHMS hodoscope time walk (flag 0), run 29006, pions |
+| `PARAM/SHMS/HODO/PIONCT2026/phodo_Vpcalib_pionct.param` | SHMS hodoscope speeds, cable offsets, resolutions, plane offsets (flag 0), run 29006, pions |
+| `PARAM/HMS/CAL/PIONCT2026/hcal_calib_5p371gev_pionct.param` | HMS calorimeter gains, 5.371 GeV/c (29006 LH2, 29010 LD2) |
+| `PARAM/HMS/CAL/PIONCT2026/hcal_calib_3p772gev_pionct.param` | HMS calorimeter gains, 3.772 GeV/c (29040 LH2; 29043–29045 LD2) |
+| `PARAM/HMS/CAL/PIONCT2026/hcal_calib_2p707gev_pionct.param` | HMS calorimeter gains, 2.707 GeV/c (29073 LH2; 29081, 29083, 29084, 29086 LD2) |
 
-* DC and reference-time calibrations: online, run 29011 (another expert).
-* SHMS calorimeter: R-SIDIS gains (`PARAM/SHMS/CAL/RSIDIS_PHASEII/pcal_calib_5p154gev_5pass.param`); not recalibrated for pion CT.
-* Calibration macros in `CALIBRATION/hms_hodo_calib` and `shms_hodo_calib`: the histogram-range and number-format bugs
-  found during the hodoscope calibration are not fixed here (they affect producing new parameters, not the replay).
-* Runs ≥ 29100 keep the R-SIDIS HMS calorimeter gains.
+## Files taken from the cdaq copy
+
+Never committed to GitHub on cdaq; included here unchanged (except the fixes above). Used by the replay:
+`DBASE/COIN/general_pionct2026.param` and the online run-29011 calibrations it includes:
+`PARAM/{HMS,SHMS}/DC/{h,p}dc_calib_pionct.param`, `PARAM/{HMS,SHMS}/DC/{h,p}dc_tzero_per_wire_pionct.param`,
+`PARAM/HMS/GEN/h_reftime_cut_coindaq_pionct.param`, `PARAM/SHMS/GEN/p_reftime_cut_pionct.param`.
+
+## To use these calibrations in another replay
+
+Copy the three `PIONCT2026` folders, apply the changes above to `standard.database`, `general_pionct2026.param`,
+`hhodo_cuts.param` and `phodo_cuts.param`, and use hcana 1.5. The kinematics corrections are independent of the calibrations.

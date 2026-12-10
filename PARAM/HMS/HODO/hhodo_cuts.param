@@ -10,7 +10,9 @@ hcosmicflag=0
 ; if not set then defaults to use the raw pulse integral
 hhodo_adc_mode=1
 ; Set htofusinginvadc=0 to use new hodo calibration parameters
-htofusinginvadc=1
+; pionct 2026-12-09 (C. Ayerbe): 1 -> 0. Flag 0 uses PIONCT2026/hhodo_TWcalib_pionct.param + hhodo_Vpcalib_pionct.param (run-29006 calibration)
+; (included in DBASE/COIN/general_pionct2026.param, runs >= 29003). Report: HMS hodoscope timing calibration, Dec 2026.
+htofusinginvadc=0
 ; 
 ; hstart_time_center  center of allowed time window (ns)
    hstart_time_center = 32.                                                     
@@ -48,7 +50,8 @@ hhodo_adc_tdc_offset = 200., 200., 200., 200.
 ; variables = H.hod.(1x, 1y, 2x, 2y).GoodNeg(Pos)AdcTdcDiffTime
 
 ;                                                1x                1y            2x        2y 
-hodo_PosAdcTimeWindowMin       =               -42.5,            -42.5,        -43.5,    -43.5
+; pionct 2026-12-09 (C. Ayerbe): name was 'hodo_PosAdcTimeWindowMin' (missing leading h) -> not read by hcana, pos-PMT window min stayed at -1000
+hhodo_PosAdcTimeWindowMin       =               -42.5,            -42.5,        -43.5,    -43.5
 					       -41.5,            -42.5,        -42.5,    -43.5
 					       -41.5,            -42.5,        -42.5,    -42.5
 					       -41.5,            -42.5,        -42.5,    -42.5

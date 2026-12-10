@@ -39,8 +39,12 @@ cminch=2.54
 #include "PARAM/HMS/DC/hdc_calib_pionct.param"
 #include "PARAM/HMS/DC/hdc_tzero_per_wire_pionct.param"
 #include "PARAM/HMS/HODO/hhodo_calib.param"
-#include "PARAM/HMS/HODO/hhodo_TWcalib_pionct.param"
-#include "PARAM/HMS/HODO/hhodo_Vpcalib_pionct.param"
+
+; pionct 2026-12-09 (C. Ayerbe): HMS hodo flag-0 calibration from run 29006 replaces the run-29011 files (faulty, see report)
+;#include "PARAM/HMS/HODO/hhodo_TWcalib_pionct.param"
+;#include "PARAM/HMS/HODO/hhodo_Vpcalib_pionct.param"
+#include "PARAM/HMS/HODO/PIONCT2026/hhodo_TWcalib_pionct.param"
+#include "PARAM/HMS/HODO/PIONCT2026/hhodo_Vpcalib_pionct.param"
 #include "PARAM/HMS/AERO/haero_calib.param"
 ;#include "PARAM/HMS/CAL/hcal_calib_5pass_rsidis.param" ;DO NOT uncomment this line.  These parameters are defined directly in the standard.database file.
 
@@ -75,8 +79,12 @@ cminch=2.54
 #include "PARAM/SHMS/DC/pdc_calib_pionct.param"
 #include "PARAM/SHMS/DC/pdc_tzero_per_wire_pionct.param"
 #include "PARAM/SHMS/HODO/phodo_calib.param"
-#include "PARAM/SHMS/HODO/phodo_TWcalib_pionct.param"
-#include "PARAM/SHMS/HODO/phodo_Vpcalib_pionct.param"
+
+; pionct 2026-12-10 (C. Ayerbe): SHMS hodo flag-0 calibration from run 29006 replaces the online run-29011 parameters
+;#include "PARAM/SHMS/HODO/phodo_TWcalib_pionct.param"
+;#include "PARAM/SHMS/HODO/phodo_Vpcalib_pionct.param"
+#include "PARAM/SHMS/HODO/PIONCT2026/phodo_TWcalib_pionct.param"
+#include "PARAM/SHMS/HODO/PIONCT2026/phodo_Vpcalib_pionct.param"
 #include "PARAM/SHMS/HGCER/phgcer_calib_phaseII.param"
 #include "PARAM/SHMS/AERO/paero_calib_rsidis_phaseII.param"
 ;#include "PARAM/SHMS/CAL/pcal_calib_4p87gev_7p87deg_rsidis.param" ;DO NOT uncomment this line. These parameters are defined directly in the standard.database file.

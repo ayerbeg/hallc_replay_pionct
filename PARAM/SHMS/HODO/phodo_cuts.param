@@ -10,7 +10,9 @@ pcosmicflag=0
 phodo_adc_mode=1
 
 ; Set ptofusinginvadc=0 to use new hodo calibration parameters
-ptofusinginvadc=1
+; pionct 2026-12-10 (C. Ayerbe): 1 -> 0. Flag 0 uses PIONCT2026/phodo_TWcalib_pionct.param + phodo_Vpcalib_pionct.param (run-29006 calibration)
+; (included in DBASE/COIN/general_pionct2026.param, runs >= 29003). Report: SHMS hodoscope timing calibration, Dec 2026.
+ptofusinginvadc=0
 ; pstart_time_center center of allowed time window                             
 pstart_time_center = 32.                                                     
 

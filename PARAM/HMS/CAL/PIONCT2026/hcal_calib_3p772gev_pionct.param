@@ -1,0 +1,22 @@
+; ============================================================================================
+;  Pion CT 2026 (E12-06-107), Hall C -- HMS calorimeter gains, HMS -3.772 GeV/c (Q2=6.5)
+;  Calibrated by C. Ayerbe, in collaboration with Claude (Anthropic AI agent), 2026-12-06
+;  Data:   LH2 29040 + LD2 29043, 29044, 29045, electrons
+;  Method: independent E/p fit (hcal_pionct/hcal_fit.C), one gain set per HMS setting, LH2+LD2 combined; held-out E/p 1.001-1.002
+;  "Every electron gives up all it has -- and now we count it right: E/p = 1.00."
+; ============================================================================================
+; HMS calorimeter gains from hcal_pionct/hcal_fit.C, 2026-12-06 22:14:33
+; input: hcalcheck_29040_-1.root,hcalcheck_29043_-1.root,hcalcheck_29044_-1.root,hcalcheck_29045_-1.root  (calibration replays of these runs)
+; selection/options: dp -10.0..10.0 %, npeSum>2.0, edge 5.0 cm, nclust==1, trim 3.0 sigma, iter 20, balance 0.020, minHits 100
+; 215748 candidates, 209510 in the final fit (E/p core peak 1.0016, sigma 0.0347, mean of fitted events 0.9987), 9 iterations
+; not fitted (fewer than minHits events with signal; set to the median of their layer and side): none
+
+hcal_pos_gain_cor =  17.274,  6.408,  9.947, 12.186, 11.669, 16.784, 13.239, 13.277, 10.659, 13.885, 14.374, 13.467, 11.679,
+                     11.767, 13.098, 10.691, 19.466, 11.289,  8.112,  9.649, 10.102, 13.577, 11.638, 15.633, 14.277, 10.703,
+                     24.978, 15.351, 21.590, 28.023, 18.172, 22.871, 27.214, 22.103, 23.621, 26.515, 21.700, 24.318, 21.331,
+                     31.742, 20.958, 23.790, 21.260, 21.914, 21.955, 25.443, 20.120, 23.121, 23.931, 22.524, 22.161, 23.498
+
+hcal_neg_gain_cor =  14.996, 14.814, 13.055, 12.043, 13.609, 15.850, 17.626, 21.905, 13.099, 15.788, 14.106, 13.484, 14.325,
+                     12.482, 12.915, 12.276, 13.248, 14.147, 15.151, 17.252, 15.802, 14.707, 13.325, 14.704, 12.735, 13.783,
+                      0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,
+                      0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000,  0.000
